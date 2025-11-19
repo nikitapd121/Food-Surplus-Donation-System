@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> - FoodShare Connect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #111;
+            color: #ddd;
+        }
+
+        .hero-section {
+            background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=2070&q=80')
+                        center/cover no-repeat;
+            padding: 80px 40px;
+            border-radius: 16px;
+            text-align: center;
+            color: #fff;
+            background-blend-mode: overlay;
+            background-color: rgba(0, 0, 0, 0.55);
+        }
+
+        .emotional-card {
+            background: linear-gradient(135deg, #5c3d2e 0%, #3c2a21 100%);
+            color: #fff;
+            border-radius: 16px;
+            border: none;
+        }
+
+        .card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+        }
+
+        .dashboard-card {
+            background-color: #1a1a1a;
+            border: 1px solid #3a2d25;
+            padding: 20px;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-4px);
+            border-color: #b88a68;
+        }
+
+        .table {
+            color: #ccc;
+        }
+
+        .table-striped tbody tr:nth-child(odd) {
+            background-color: #181818;
+        }
+
+        .badge {
+            font-size: 0.9rem;
+            padding: 6px 10px;
+        }
+
+        .call-to-action {
+            background: linear-gradient(135deg, #5c3d2e 0%, #3c2a21 100%);
+            padding: 60px 30px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .btn-primary {
+            background-color: #b88a68;
+            border-color: #b88a68;
+        }
+
+        .btn-primary:hover {
+            background-color: #9c7453;
+            border-color: #9c7453;
+        }
+
+        .btn-light {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .btn-light:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container-fluid">
+
+    <!-- HERO SECTION -->
+    <div class="row hero-section mb-5">
+        <div class="col-12">
+            <h1 class="display-4 fw-bold">Your Donations Create Smiles</h1>
+            <p class="lead">See the direct impact of your generosity in your community</p>
+        </div>
+    </div>
+
+    <!-- IMPACT SECTION -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card emotional-card shadow-lg">
+                <div class="row g-0">
+                    <div class="col-md-6">
+                        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2070&q=80"
+                             class="img-fluid h-100 object-fit-cover rounded-start" alt="Impact">
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card-body p-5">
+                            <h3 class="mb-4">Your Impact Matters</h3>
+                            
+                            <div class="row text-center">
+
+                                <div class="col-6 mb-4">
+                                    <div class="display-6 fw-bold text-warning">127</div>
+                                    <small>Meals Provided</small>
+                                </div>
+
+                                <div class="col-6 mb-4">
+                                    <div class="display-6 fw-bold text-success">45</div>
+                                    <small>Families Helped</small>
+                                </div>
+
+                                <div class="col-6 mb-4">
+                                    <div class="display-6 fw-bold text-info">89</div>
+                                    <small>Kg Food Saved</small>
+                                </div>
+
+                                <div class="col-6 mb-4">
+                                    <div class="display-6 fw-bold text-light">23</div>
+                                    <small>Communities Reached</small>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK STATS -->
+    <div class="row mb-4">
+
+        <div class="col-md-3 mb-3">
+            <div class="dashboard-card text-center">
+                <i class="fas fa-utensils fa-3x text-warning mb-3"></i>
+                <h5>Total Donations</h5>
+                <h2 class="text-light">24</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="dashboard-card text-center">
+                <i class="fas fa-clock fa-3x text-info mb-3"></i>
+                <h5>Pending</h5>
+                <h2 class="text-info">5</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="dashboard-card text-center">
+                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                <h5>Completed</h5>
+                <h2 class="text-success">18</h2>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="dashboard-card text-center">
+                <i class="fas fa-heart fa-3x text-danger mb-3"></i>
+                <h5>Impact Score</h5>
+                <h2 class="text-danger">94%</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RECENT DONATIONS -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center bg-dark">
+                    <h5 class="mb-0 text-light">Recent Donations</h5>
+
+                    <a href="/donor/addDonation" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Add New Donation
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr class="text-light">
+                                    <th>Food Name</th>
+                                    <th>Quantity</th>
+                                    <th>Expiry</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>Fresh Bread</td>
+                                    <td>20 pieces</td>
+                                    <td>Today</td>
+                                    <td><span class="badge bg-success">Delivered</span></td>
+                                    <td><button class="btn btn-sm btn-outline-light">View</button></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Vegetable Curry</td>
+                                    <td>15 meals</td>
+                                    <td>Tomorrow</td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td><button class="btn btn-sm btn-outline-light">View</button></td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="call-to-action rounded-3 shadow-lg">
+                <h3 class="display-5 fw-bold mb-3">Ready to Make More Impact?</h3>
+                <p class="lead mb-4">Your next donation could feed a family in need tonight</p>
+
+                <a href="/donor/addDonation" class="btn btn-light btn-lg">
+                    <i class="fas fa-utensils me-2"></i>Donate Food Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

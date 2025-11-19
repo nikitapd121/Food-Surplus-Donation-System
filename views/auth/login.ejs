@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0f0f0f;
+            color: #ddd;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .left-img {
+            position: relative;
+        }
+
+        .left-img img {
+            filter: brightness(60%);
+        }
+
+        .overlay-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .overlay-text h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .card-custom {
+            background: #1a1a1a;
+            border: none;
+            padding: 30px;
+            box-shadow: 0px 0px 20px rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        label {
+            color: #bbb;
+        }
+
+        .form-control {
+            background: #2b2b2b;
+            border: 1px solid #444;
+            color: #eee;
+        }
+
+        .form-control:focus {
+            background: #2b2b2b;
+            color: #fff;
+            border-color: #7c4dff;
+            box-shadow: none;
+        }
+
+        .btn-primary {
+            background: #7c4dff;
+            border: none;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #6937f5;
+        }
+
+        a {
+            color: #c59bff;
+        }
+
+        a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+<div class="row min-vh-100">
+
+    <!-- LEFT IMAGE SECTION -->
+    <div class="col-md-6 d-none d-md-block p-0 left-img">
+        <img src="https://images.unsplash.com/photo-1603048572630-284fa6d8facd?auto=format&fit=crop&w=2070&q=80"
+             class="w-100 h-100 object-fit-cover">
+
+        <div class="overlay-text">
+            <h2>Every Meal Makes a Difference</h2>
+            <p class="lead">Join us in fighting hunger and reducing food waste</p>
+        </div>
+    </div>
+
+    <!-- RIGHT FORM SECTION -->
+    <div class="col-md-6 d-flex align-items-center justify-content-center">
+        <div class="w-100" style="max-width: 400px;">
+
+            <div class="text-center mb-4">
+                <h2 class="fw-bold text-light">Welcome Back</h2>
+                <p class="text-muted">Sign in to continue</p>
+            </div>
+
+            <div class="card card-custom">
+                <form>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember">
+                        <label class="form-check-label" for="remember">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </button>
+                </form>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    Don't have an account?
+                    <a href="/auth/register">Register here</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

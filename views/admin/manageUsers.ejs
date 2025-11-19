@@ -1,0 +1,153 @@
+<style>
+    body {
+        background: #0d0d0d;
+        color: #f5f5f5;
+    }
+
+    .card {
+        background: #1a1a1a;
+        border: none;
+        border-radius: 14px;
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+
+    .card-header {
+        background: #262626;
+        border-bottom: 1px solid #333;
+        border-radius: 14px 14px 0 0;
+    }
+
+    .text-muted {
+        color: #b5b5b5 !important;
+    }
+
+    .table {
+        color: #e0e0e0;
+    }
+
+    .table thead th {
+        background: #262626;
+        border-bottom: 2px solid #444;
+        color: #fff;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) {
+        background-color: #1f1f1f;
+    }
+
+    .table-striped tbody tr:nth-of-type(even) {
+        background-color: #262626;
+    }
+
+    .table td, .table th {
+        border-color: #333;
+    }
+
+    .badge {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        border-radius: 10px;
+    }
+
+    .btn {
+        border-radius: 50px;
+        font-weight: 600;
+    }
+
+    .btn-outline-primary {
+        color: #0d6efd;
+        border-color: #0d6efd;
+    }
+    .btn-outline-primary:hover {
+        background: #0d6efd;
+        color: #fff;
+    }
+
+    .btn-outline-danger {
+        color: #e74c3c;
+        border-color: #e74c3c;
+    }
+    .btn-outline-danger:hover {
+        background: #e74c3c;
+        color: #fff;
+    }
+</style>
+
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card p-3">
+                <div class="card-body">
+                    <h2 class="card-title fw-bold">Manage Users</h2>
+                    <p class="card-text text-muted">View and manage all platform users</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+
+                <div class="card-header">
+                    <h5 class="card-title mb-0 fw-semibold">All Users</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Join Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <% users.forEach(user => { %>
+                                    <tr>
+                                        <td><%= user.id %></td>
+                                        <td><%= user.name %></td>
+                                        <td><%= user.email %></td>
+                                        <td>
+                                            <span class="badge 
+                                                <%= user.role === 'NGO' ? 'bg-success' : 
+                                                    user.role === 'Donor' ? 'bg-primary' :
+                                                    'bg-warning' %>">
+                                                <%= user.role %>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge <%= user.status === 'Active' ? 'bg-success' : 'bg-danger' %>">
+                                                <%= user.status %>
+                                            </span>
+                                        </td>
+                                        <td><%= user.joinDate %></td>
+
+                                        <td>
+                                            <a href="/admin/editUser/<%= user.id %>" class="btn btn-sm btn-outline-primary me-2">Edit</a>
+                                            <a href="/admin/deleteUser/<%= user.id %>" class="btn btn-sm btn-outline-danger">Delete</a>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

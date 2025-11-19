@@ -1,0 +1,155 @@
+<style>
+    body {
+        background-color: #121212;
+        color: #e6e6e6;
+    }
+
+    .card {
+        background-color: #1e1e1e;
+        border: 1px solid #333;
+        color: #fff;
+        border-radius: 10px;
+    }
+
+    .card-header {
+        background-color: #232323;
+        border-bottom: 1px solid #333;
+    }
+
+    .table {
+        color: #ddd;
+    }
+
+    .text-muted {
+        color: #bbbbbb !important;
+    }
+
+    .card i {
+        color: #4da3ff;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title">Analytics & Reports</h2>
+                    <p class="card-text text-muted">Platform performance and impact metrics</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Donations Per Week</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="donationsChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">NGO Fulfillment Stats</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="ngoChart" width="400" height="200"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Stats -->
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-utensils fa-2x mb-3"></i>
+                    <h3>1,247</h3>
+                    <p class="text-muted">Total Meals Shared</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-users fa-2x mb-3" style="color:#4dff88;"></i>
+                    <h3>324</h3>
+                    <p class="text-muted">Families Helped</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <i class="fas fa-percentage fa-2x mb-3" style="color:#ffd64d;"></i>
+                    <h3>89%</h3>
+                    <p class="text-muted">Success Rate</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Donations Chart
+    const donationsCtx = document.getElementById('donationsChart').getContext('2d');
+    new Chart(donationsCtx, {
+        type: 'line',
+        data: {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+                label: 'Donations',
+                data: [65, 59, 80, 81],
+                borderColor: '#4da3ff',
+                backgroundColor: 'rgba(77, 163, 255, 0.2)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            scales: {
+                x: { ticks: { color: "#ccc" } },
+                y: { ticks: { color: "#ccc" } }
+            },
+            plugins: {
+                legend: { labels: { color: "#ccc" } }
+            }
+        }
+    });
+
+    // NGO Chart
+    const ngoCtx = document.getElementById('ngoChart').getContext('2d');
+    new Chart(ngoCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Hope Foundation', 'Food for All', 'Community Aid'],
+            datasets: [{
+                label: 'Requests Fulfilled',
+                data: [45, 32, 28],
+                backgroundColor: ['#4dff88', '#4da3ff', '#ffd64d']
+            }]
+        },
+        options: {
+            scales: {
+                x: { ticks: { color: "#ccc" } },
+                y: { ticks: { color: "#ccc" } }
+            },
+            plugins: {
+                legend: { labels: { color: "#ccc" } }
+            }
+        }
+    });
+</script>
