@@ -1,6 +1,8 @@
 const express=require('express');
 const expressLayouts=require('express-ejs-layouts');
 const path=require('path');
+require("dotenv").config();
+const session=require("express-session")
 const app=express();
 
 app.set('view engine', 'ejs');
@@ -16,8 +18,22 @@ app.use(express.static(path.join(__dirname,'public')));
 app.use(express.urlencoded({ extended:true}));
 app.use(express.json());
 
+const connectDB = require("./config/db");
+connectDB();
+
+app.use(session({
+    secret: "yourSecretKey",
+    resave: false,
+    saveUninitialized: true
+}));
+
 app.use('/',require('./routes/layout'));
 app.use('/auth',require('./routes/auth'));
+app.use((req, res, next) => {
+    res.locals.userRole = req.session.userRole || null;
+    res.locals.user = req.session.user || null;
+    next();
+});
 app.use('/admin',require('./routes/admin'));
 app.use('/donor',require('./routes/donor'));
 app.use('/ngo',require('./routes/ngo'));

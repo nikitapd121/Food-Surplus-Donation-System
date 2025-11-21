@@ -2,231 +2,216 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= pageTitle %> - FoodShare Connect</title>
+    <title>Register</title>
 
-    <!-- Bootstrap + Icons -->
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Dark Theme Styling -->
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
     <style>
         body {
-            background-color: #0f0f0f;
-            color: #e6e6e6;
-            font-family: "Inter", sans-serif;
+            background: #0d0d0d;
+            color: #e0e0e0;
+            font-family: "Poppins", sans-serif;
         }
 
-        /* Navbar */
-        .navbar {
-            background: #000 !important;
-            border-bottom: 1px solid #2c2c2c;
+        .left-img img {
+            object-fit: cover;
+            height: 100vh;
+            width: 100%;
+            filter: brightness(65%);
         }
 
-        .navbar-brand {
-            font-weight: 700;
-            letter-spacing: 0.5px;
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px;
         }
 
-        .nav-link {
-            color: #cfcfcf !important;
-            transition: 0.2s;
+        .overlay h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #fff;
         }
 
-        .nav-link:hover {
-            color: #ffffff !important;
+        .overlay p {
+            font-size: 1.25rem;
+            margin-top: 10px;
+            color: #f0f0f0;
         }
 
-        /* Buttons */
-        .btn-outline-light,
-        .btn-outline-success,
-        .btn-outline-warning,
-        .btn-outline-info {
-            border-width: 2px;
+        .form-wrapper {
+            max-width: 480px;
+            background: #181818;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+        }
+
+        .form-control,
+        .form-select {
+            background: #222;
+            border: 1px solid #444;
+            color: #eee;
+            padding: 12px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #9b59ff;
+            background: #222;
+            color: #fff;
+            box-shadow: none;
         }
 
         .btn-primary {
-            background: #b87333;
-            border-color: #b87333;
+            background: #9b59ff;
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 8px;
         }
 
         .btn-primary:hover {
-            background: #d1833c;
-            border-color: #d1833c;
+            background: #8e3dff;
         }
 
-        /* Footer */
-        footer {
-            background: #000;
-            padding: 50px 0;
-            margin-top: 60px;
-            border-top: 1px solid #2c2c2c;
+        a {
+            color: #b78eff;
         }
 
-        footer h5,
-        footer h6 {
+        a:hover {
             color: #fff;
-        }
-
-        footer a {
-            color: #b5b5b5;
-            text-decoration: none;
-        }
-
-        footer a:hover {
-            color: #fff;
-        }
-
-        footer .stat-number {
-            color: #e0a96d;
-            font-weight: bold;
-        }
-
-        .footer-divider {
-            border-top: 1px solid #2c2c2c;
-            margin: 30px 0;
         }
     </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-        <a class="navbar-brand" href="#">
-            <i class="fas fa-hands-helping me-2"></i>FoodShare Connect
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+<div class="row g-0">
 
-        <div class="collapse navbar-collapse" id="navbarNav">
+    <!-- LEFT IMAGE -->
+    <div class="col-md-6 d-none d-md-block position-relative">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2070&q=90"
+             class="w-100 h-100">
 
-            <% if (userRole === 'donor') { %>
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/donor/dashboard">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/donor/addDonation">Add Donation</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/donor/manageDonations">My Donations</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/notifications">Notifications</a></li>
-                </ul>
-
-            <% } else if (userRole === 'ngo') { %>
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/ngo/dashboard">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/ngo/browseDonations">Browse Donations</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/ngo/myRequests">My Requests</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/notifications">Notifications</a></li>
-                </ul>
-
-            <% } else if (userRole === 'volunteer') { %>
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/volunteer/dashboard">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/volunteer/tasks">Tasks</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/notifications">Notifications</a></li>
-                </ul>
-
-            <% } else if (userRole === 'admin') { %>
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/admin/dashboard">Dashboard</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/admin/manageRequests">Manage Requests</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/admin/manageUsers">Manage Users</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/admin/reports">Reports</a></li>
-                </ul>
-
-            <% } else { %>
-                <ul class="navbar-nav me-auto">
-                    <li class="nav-item"><a class="nav-link" href="/auth/login">Login</a></li>
-                    <li class="nav-item"><a class="nav-link" href="/auth/register">Register</a></li>
-                </ul>
-            <% } %>
-
-            <% if (userRole) { %>
-                <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link" href="/auth/logout">Logout</a></li>
-                </ul>
-            <% } %>
-        </div>
-    </div>
-</nav>
-
-<!-- MAIN CONTENT (your hero section) -->
-<div class="container mt-5 text-center">
-
-    <h1 class="display-4 text-light">Welcome to FoodShare Connect</h1>
-    <p class="lead text-secondary">Your food donation system with layouts is working!</p>
-
-    <div class="mt-4">
-        <h4 class="text-light">Test the system:</h4>
-
-        <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
-            <a href="/admin/dashboard" class="btn btn-outline-light">Admin Dashboard</a>
-            <a href="/donor/dashboard" class="btn btn-outline-success">Donor Dashboard</a>
-            <a href="/ngo/dashboard" class="btn btn-outline-warning">NGO Dashboard</a>
-            <a href="/volunteer/dashboard" class="btn btn-outline-info">Volunteer Dashboard</a>
+        <div class="overlay">
+            <div>
+                <h2>Be the Change</h2>
+                <p>Your small act of kindness can feed someone today.</p>
+            </div>
         </div>
     </div>
 
-    <div class="mt-4">
-        <a href="/auth/login" class="btn btn-primary me-2">Login</a>
-        <a href="/auth/register" class="btn btn-secondary">Register</a>
-    </div>
+    <!-- FORM SECTION -->
+    <div class="col-md-6 d-flex align-items-center justify-content-center">
+        <div class="form-wrapper">
 
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Create Your Account</h2>
+                <p class="text-muted">Join the movement to reduce food waste</p>
+            </div>
+
+            <!-- REGISTRATION FORM -->
+            <form action="/auth/register" method="POST">
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input name="name" type="text" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input name="phone" type="tel" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input name="email" type="email" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control" rows="2" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Register as</label>
+                    <select name="role" class="form-select" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="donor">Food Donor</option>
+                        <option value="ngo">NGO / Charity</option>
+                        <option value="volunteer">Volunteer</option>
+                    </select>
+                </div>
+
+                <!-- ADMIN SECRET CODE FIELD -->
+                <div class="mb-3" id="adminCodeDiv" style="display:none;">
+                    <label class="form-label">Admin Secret Code</label>
+                    <input name="adminCode" type="password" class="form-control" placeholder="Enter secret code">
+                    <small class="text-muted">Required to register as Admin</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Create Password</label>
+                    <input name="password" type="password" class="form-control" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Confirm Password</label>
+                    <input name="confirmPassword" type="password" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-user-plus me-2"></i>Create Account
+                </button>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <p class="text-muted">Already have an account? <a href="/auth/login">Sign In</a></p>
+            </div>
+
+        </div>
+    </div>
 </div>
 
-<!-- FOOTER -->
-<footer>
-    <div class="container">
-        <div class="row">
+<!-- SCRIPT FOR ADMIN SECRET CODE -->
+<script>
+    const roleSelect = document.querySelector('select[name="role"]');
+    const adminCodeDiv = document.getElementById('adminCodeDiv');
+    const form = document.querySelector('form');
 
-            <div class="col-md-4 mb-4">
-                <h5><i class="fas fa-hands-helping me-2"></i>FoodShare Connect</h5>
-                <p class="text-muted">Connecting surplus food with people in need while reducing waste.</p>
-                <div class="d-flex gap-3">
-                    <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
-                    <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
-                    <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
-                </div>
-            </div>
+    roleSelect.addEventListener('change', function() {
+        if (this.value === 'admin') {
+            adminCodeDiv.style.display = 'block';
+            adminCodeDiv.querySelector('input').required = true;
+        } else {
+            adminCodeDiv.style.display = 'none';
+            adminCodeDiv.querySelector('input').required = false;
+        }
+    });
 
-            <div class="col-md-2 mb-4">
-                <h6>Quick Links</h6>
-                <ul class="list-unstyled">
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">How It Works</a></li>
-                    <li><a href="#">Stories</a></li>
-                    <li><a href="#">Get Involved</a></li>
-                </ul>
-            </div>
-
-            <div class="col-md-3 mb-4">
-                <h6>Contact</h6>
-                <ul class="list-unstyled text-muted">
-                    <li><i class="fas fa-map-marker-alt me-2"></i>123 City</li>
-                    <li><i class="fas fa-phone me-2"></i>(555) 123-HELP</li>
-                    <li><i class="fas fa-envelope me-2"></i>help@foodshare.org</li>
-                </ul>
-            </div>
-
-            <div class="col-md-3 mb-4">
-                <h6>Impact</h6>
-                <p><span class="stat-number">15,247</span> Meals Shared</p>
-                <p><span class="stat-number">2,189</span> Donations</p>
-                <p><span class="stat-number">894</span> Families Helped</p>
-                <p><span class="stat-number">127</span> Volunteers</p>
-            </div>
-
-        </div>
-
-        <div class="footer-divider"></div>
-
-        <div class="text-center text-muted">
-            © 2024 FoodShare Connect — All Rights Reserved
-        </div>
-    </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    form.addEventListener('submit', function(e) {
+        if (roleSelect.value === 'admin') {
+            const code = adminCodeDiv.querySelector('input').value.trim();
+            if (code !== 'food') {
+                e.preventDefault();
+                alert('Invalid Admin Secret Code! You cannot register as Admin.');
+            }
+        }
+    });
+</script>
 
 </body>
 </html>

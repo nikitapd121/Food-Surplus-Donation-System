@@ -1,6 +1,6 @@
 exports.dashboard=(req,res)=>{
     res.render('volunteer/dashboard',{
-        pageTitle:"Admin Dashboard",
+        pageTitle:"Volunteer Dashboard",
         user:null,
         userRole:'volunteer'
     });

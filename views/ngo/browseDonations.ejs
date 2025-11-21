@@ -10,53 +10,61 @@
 
     <style>
         body {
-            background-color: #f4f7fb;
+            background: #E5D3B3;   /* Warm sand */
             font-family: "Poppins", sans-serif;
         }
 
         .navbar {
-            background: #0077b6 !important;
+            background: rgba(0, 0, 0, 0.55);
         }
 
+        /* HERO SECTION */
         .emotional-card {
             border-radius: 15px;
             overflow: hidden;
-            background: #ffffff;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            background: #4E3621;  /* Rich dark brown */
+            color: #f0e6d6;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
         }
 
+        .emotional-card h1 {
+            color: #f8f1e7;
+        }
+
+        .emotional-card .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* DONATION CARDS */
         .donation-card {
+            background: #FFF8EE; /* soft cream */
             border-radius: 12px;
             overflow: hidden;
             border: none;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
             transition: 0.2s ease-in-out;
         }
 
         .donation-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.15);
         }
 
-        footer {
-            background: #001d3d;
+        .btn-brown {
+            background: #6F4E37; 
+            color: white;
+            border: none;
         }
+
+        .btn-brown:hover {
+            background: #5b3f2d;
+        }
+
     </style>
 </head>
 
 <body>
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="/">
-                <i class="fas fa-hands-helping me-2"></i>FoodShare Connect
-            </a>
-            <div class="navbar-nav">
-                <a class="nav-link" href="/auth/login">Login</a>
-                <a class="nav-link" href="/auth/register">Register</a>
-            </div>
-        </div>
-    </nav>
 
     <div class="container-fluid px-4 mt-4">
 
@@ -67,27 +75,33 @@
                     <div class="row g-0">
                         <div class="col-md-8">
                             <div class="card-body p-5">
-                                <h1 class="display-5 fw-bold text-dark mb-4">Available Food Donations</h1>
-                                <p class="lead text-muted mb-4">Find fresh meals and ingredients to support your community programs.</p>
+
+                                <h1 class="display-5 fw-bold mb-4">Available Food Donations</h1>
+
+                                <p class="lead mb-4">Find fresh meals and ingredients to support your community programs.</p>
+
                                 <div class="row">
                                     <div class="col-md-4 text-center">
-                                        <div class="text-primary fw-bold display-6">42</div>
-                                        <small class="text-muted">Available Donations</small>
+                                        <div class="stat-number text-warning">42</div>
+                                        <small class="text-light">Available Donations</small>
                                     </div>
+
                                     <div class="col-md-4 text-center">
-                                        <div class="text-success fw-bold display-6">156</div>
-                                        <small class="text-muted">People Can Be Fed</small>
+                                        <div class="stat-number text-success">156</div>
+                                        <small class="text-light">People Can Be Fed</small>
                                     </div>
+
                                     <div class="col-md-4 text-center">
-                                        <div class="text-warning fw-bold display-6">18</div>
-                                        <small class="text-muted">Urgent Expiring</small>
+                                        <div class="stat-number text-danger">18</div>
+                                        <small class="text-light">Urgent Expiring</small>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
 
                         <div class="col-md-4">
-                            <img src="https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=800&q=80" 
+                            <img src="https://cdn.pixabay.com/photo/2021/02/09/10/24/gaza-5998112_1280.jpg" 
                                  class="img-fluid h-100 object-fit-cover">
                         </div>
                     </div>
@@ -100,9 +114,11 @@
             <div class="col-12">
                 <div class="card shadow-sm">
                     <div class="card-body">
+
                         <h5 class="card-title mb-3">Filter Donations</h5>
 
                         <div class="row g-3">
+
                             <div class="col-md-3">
                                 <label class="form-label">Location</label>
                                 <select class="form-select" id="locationFilter">
@@ -116,8 +132,8 @@
                                 <label class="form-label">Quantity</label>
                                 <select class="form-select" id="quantityFilter">
                                     <option value="">Any Quantity</option>
-                                    <option value="small">Small (1-5 meals)</option>
-                                    <option value="medium">Medium (6-20 meals)</option>
+                                    <option value="small">Small (1–5 meals)</option>
+                                    <option value="medium">Medium (6–20 meals)</option>
                                 </select>
                             </div>
 
@@ -131,8 +147,9 @@
                             </div>
 
                             <div class="col-md-3 d-flex align-items-end">
-                                <button class="btn btn-primary w-100">Apply Filters</button>
+                                <button class="btn btn-brown w-100">Apply Filters</button>
                             </div>
+
                         </div>
 
                     </div>
@@ -145,22 +162,26 @@
             <% for (let i = 0; i < 6; i++) { %>
             <div class="col-md-6 col-lg-4 mb-4">
                 <div class="card h-100 donation-card">
-                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" 
-                        class="card-img-top" style="height: 200px; object-fit: cover;">
+
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+                         class="card-img-top" style="height: 200px; object-fit: cover;">
 
                     <div class="card-body d-flex flex-column">
+
                         <h5 class="card-title">Fresh Prepared Meals</h5>
-                        <p class="card-text flex-grow-1">Delicious, nutritious meals prepared today.</p>
 
-                        <small class="text-muted d-block mb-1"><i class="fas fa-utensils me-1"></i>Quantity: <strong>25 meals</strong></small>
+                        <p class="card-text flex-grow-1">Nutritious meals prepared today.</p>
 
-                        <small class="text-muted d-block mb-1"><i class="fas fa-clock me-1"></i>Expires: <strong class="text-warning">Today, 6 PM</strong></small>
+                        <small class="text-muted"><i class="fas fa-utensils me-1"></i>Quantity: <strong>25 meals</strong></small>
 
-                        <small class="text-muted d-block mb-3"><i class="fas fa-map-marker-alt me-1"></i>Location: <strong>Downtown</strong></small>
+                        <small class="text-muted"><i class="fas fa-clock me-1"></i>Expires: <strong class="text-danger">Today, 6 PM</strong></small>
 
-                        <button class="btn btn-primary mt-auto w-100">
+                        <small class="text-muted mb-3"><i class="fas fa-map-marker-alt me-1"></i>Location: <strong>Downtown</strong></small>
+
+                        <button class="btn btn-brown mt-auto w-100">
                             <i class="fas fa-hand-holding-heart me-2"></i>Request Donation
                         </button>
+
                     </div>
                 </div>
             </div>
@@ -168,10 +189,6 @@
         </div>
 
     </div>
-
-    <footer class="text-light text-center py-3 mt-5">
-        <p class="mb-0">&copy; 2024 FoodShare Connect. All rights reserved.</p>
-    </footer>
 
 </body>
 </html>

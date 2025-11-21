@@ -1,10 +1,56 @@
-<div class="container-fluid">
+<style>
+    /* Add space below header */
+    .content-wrapper {
+        margin-top: 30px;   /* Adjust as needed */
+    }
+
+    /* Main background */
+    body {
+        background: #f3e6d4 !important;
+    }
+
+    /* Dark brown theme */
+    .dark-brown-card {
+        background: #4b2e1e !important;
+        color: #f5e6d3 !important;
+        border: none !important;
+    }
+    .dark-brown-header {
+        background: #3d2417 !important;
+        color: #f5e6d3 !important;
+        border-bottom: none !important;
+    }
+
+    /* Table */
+    .dark-brown-table th {
+        background: #3d2417 !important;
+        color: #f5e6d3 !important;
+        border-color: #5a3a26 !important;
+    }
+    .dark-brown-table td {
+        background: #4b2e1e !important;
+        color: #f5e6d3 !important;
+        border-color: #5a3a26 !important;
+    }
+    .dark-brown-table tr:nth-child(even) td {
+        background: #442818 !important;
+    }
+
+    .status-badge {
+        color: #fff !important;
+    }
+</style>
+
+
+<div class="container-fluid content-wrapper">
+
+    <!-- Page Title Card -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card">
+            <div class="card dark-brown-card">
                 <div class="card-body">
                     <h2 class="card-title">My Tasks</h2>
-                    <p class="card-text text-muted">Manage your assigned delivery tasks</p>
+                    <p class="card-text">Manage your assigned delivery tasks</p>
                 </div>
             </div>
         </div>
@@ -13,13 +59,14 @@
     <!-- Tasks Table -->
     <div class="row">
         <div class="col-12">
-            <div class="card">
-                <div class="card-header">
+            <div class="card dark-brown-card">
+                <div class="card-header dark-brown-header">
                     <h5 class="card-title mb-0">Assigned Deliveries</h5>
                 </div>
+
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-striped">
+                        <table class="table dark-brown-table table-bordered">
                             <thead>
                                 <tr>
                                     <th>Task ID</th>
@@ -30,28 +77,31 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
+
                             <tbody>
                                 <tr>
                                     <td>#TASK001</td>
                                     <td>Fresh Sandwiches (25 pieces)</td>
                                     <td>City Bakery, Downtown</td>
                                     <td>Hope Foundation, Main St</td>
-                                    <td><span class="badge bg-warning status-badge">Assigned</span></td>
+                                    <td><span class="badge bg-warning text-dark status-badge">Assigned</span></td>
                                     <td>
                                         <button class="btn btn-sm btn-success me-1">Picked Up</button>
                                         <button class="btn btn-sm btn-primary">Delivered</button>
                                     </td>
                                 </tr>
+
                                 <tr>
                                     <td>#TASK002</td>
                                     <td>Vegetable Rice (15 meals)</td>
                                     <td>Community Kitchen, East Side</td>
                                     <td>Food for All, North Ave</td>
-                                    <td><span class="badge bg-info status-badge">Picked Up</span></td>
+                                    <td><span class="badge bg-info text-dark status-badge">Picked Up</span></td>
                                     <td>
                                         <button class="btn btn-sm btn-primary">Delivered</button>
                                     </td>
                                 </tr>
+
                                 <tr>
                                     <td>#TASK003</td>
                                     <td>Fruits Basket (8 kg)</td>
@@ -59,14 +109,17 @@
                                     <td>Community Center, South St</td>
                                     <td><span class="badge bg-success status-badge">Delivered</span></td>
                                     <td>
-                                        <button class="btn btn-sm btn-outline-primary">View Details</button>
+                                        <button class="btn btn-sm btn-outline-light">View Details</button>
                                     </td>
                                 </tr>
+
                             </tbody>
                         </table>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
+
 </div>

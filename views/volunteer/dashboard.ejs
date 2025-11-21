@@ -1,86 +1,223 @@
-<div class="container-fluid">
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="card emotional-card">
-                <div class="card-body text-center py-5">
-                    <h1 class="display-4 fw-bold text-primary">Volunteer Dashboard</h1>
-                    <p class="lead text-muted">Your efforts are making a real difference in people's lives</p>
-                </div>
-            </div>
-        </div>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Volunteer Dashboard — FoodShare Connect</title>
 
-    <!-- Assigned Tasks Overview -->
-    <div class="row mb-5">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-body p-4">
-                    <h3 class="card-title text-center mb-4">Your Impact This Month</h3>
-                    <div class="row text-center">
-                        <div class="col-6 col-md-3 mb-4">
-                            <div class="display-4 fw-bold text-primary">24</div>
-                            <small class="text-muted">Deliveries Completed</small>
-                        </div>
-                        <div class="col-6 col-md-3 mb-4">
-                            <div class="display-4 fw-bold text-success">156</div>
-                            <small class="text-muted">Meals Delivered</small>
-                        </div>
-                        <div class="col-6 col-md-3 mb-4">
-                            <div class="display-4 fw-bold text-warning">5</div>
-                            <small class="text-muted">Pending Tasks</small>
-                        </div>
-                        <div class="col-6 col-md-3 mb-4">
-                            <div class="display-4 fw-bold text-info">98%</div>
-                            <small class="text-muted">On-time Rate</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    <!-- Quick Stats -->
-    <div class="row mb-4">
-        <div class="col-md-4 mb-3">
-            <div class="card dashboard-card h-100 text-center">
-                <div class="card-body">
-                    <i class="fas fa-tasks fa-3x text-primary mb-3"></i>
-                    <h5>Assigned Tasks</h5>
-                    <h2 class="text-primary">5</h2>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card dashboard-card h-100 text-center">
-                <div class="card-body">
-                    <i class="fas fa-clock fa-3x text-warning mb-3"></i>
-                    <h5>In Progress</h5>
-                    <h2 class="text-warning">2</h2>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card dashboard-card h-100 text-center">
-                <div class="card-body">
-                    <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
-                    <h5>Completed</h5>
-                    <h2 class="text-success">24</h2>
-                </div>
-            </div>
-        </div>
-    </div>
+  <style>
+    :root{
+      --bg-cream: #fbf6ef;
+      --warm-brown: #6b4e3a;
+      --deep-brown: #3f2a20;
+      --gold: #c59a5b;
+      --muted: #7a6a5b;
+      --card: #ffffff;
+    }
 
-    <!-- Quick Action -->
-    <div class="row">
-        <div class="col-12 text-center">
-            <div class="card">
-                <div class="card-body p-5">
-                    <i class="fas fa-truck fa-4x text-primary mb-3"></i>
-                    <h3>Ready to Make Deliveries?</h3>
-                    <p class="text-muted mb-4">Check your assigned tasks and update delivery status</p>
-                    <a href="/volunteer/tasks" class="btn btn-primary btn-lg">View My Tasks</a>
-                </div>
-            </div>
-        </div>
-    </div>
+    html,body{height:100%;margin:0;font-family:"Poppins",sans-serif;background:var(--bg-cream);color:var(--deep-brown);}
+    a{color:inherit;text-decoration:none}
+
+    /* HERO */
+    .hero {
+      position:relative;
+      height:44vh;
+      min-height:320px;
+      border-radius:16px;
+      overflow:hidden;
+      margin:24px;
+      background: url("https://cdn.pixabay.com/photo/2014/04/27/15/09/children-330581_1280.jpg") center/cover no-repeat;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background: linear-gradient(180deg, rgba(34,20,14,0.55) 0%, rgba(34,20,14,0.72) 100%);
+    }
+    .hero-content{
+      position:relative;
+      z-index:2;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      height:100%;
+      padding: 28px 36px;
+      color: #fff;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      max-width: 1100px;
+      margin-left: 40px;
+    }
+    .hero h1{font-size:34px;margin:0 0 8px 0;line-height:1.05;font-weight:700;letter-spacing:0.2px}
+    .hero p{margin:0;font-size:16px;opacity:0.95;color:#f4eade}
+
+    /* layout container */
+    .wrap{max-width:1150px;margin:28px auto;padding:0 20px;}
+
+    /* two-column impact */
+    .impact {
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:28px;
+      align-items:start;
+      margin-bottom:28px;
+    }
+
+    .card {
+      background:var(--card);
+      border-radius:12px;
+      padding:20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      border: 1px solid rgba(60,40,30,0.04);
+    }
+
+    .impact-left h2{margin:0 0 12px 0;color:var(--deep-brown);}
+    .impact-left p{margin:0 0 16px;color:var(--muted);}
+
+    .stats{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .stat{
+      background: linear-gradient(180deg, rgba(245,238,230,1), #fff);
+      flex:1 1 140px;
+      min-width:120px;
+      padding:18px;
+      border-radius:10px;
+      text-align:center;
+      border-left:4px solid var(--gold);
+    }
+    .stat .num{font-weight:700;font-size:28px;color:var(--warm-brown)}
+    .stat .label{font-size:13px;color:var(--muted);margin-top:6px}
+
+    .impact-right img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+
+    /* actions */
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .btn-primary{
+      background:var(--warm-brown);
+      color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:600;cursor:pointer;
+      box-shadow: 0 6px 18px rgba(107,78,58,0.18);
+    }
+    .btn-secondary{
+      background:transparent;border:1px solid rgba(60,40,30,0.12);padding:12px 18px;border-radius:10px;color:var(--deep-brown);cursor:pointer;
+    }
+
+    /* quick cards row */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+      margin-top:22px;
+    }
+    .mini{padding:18px;border-radius:10px;text-align:center;background:linear-gradient(180deg,#fff,#fff7f1);border:1px solid rgba(60,40,30,0.03)}
+    .mini .k{font-size:20px;font-weight:700;color:var(--warm-brown)}
+    .mini .t{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* bottom CTA */
+    .cta{
+      margin:28px 0;
+      display:flex;
+      align-items:center;
+      gap:18px;
+      background:linear-gradient(90deg, rgba(235,225,211,1), rgba(255,250,245,1));
+      padding:18px;border-radius:12px;border:1px solid rgba(60,40,30,0.04);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+    .cta img{width:140px;height:100px;object-fit:cover;border-radius:10px}
+    .cta .info h3{margin:0;color:var(--deep-brown)}
+    .cta .info p{margin:6px 0 0;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width: 980px){
+      .impact{grid-template-columns: 1fr;}
+      .grid{grid-template-columns: repeat(2,1fr)}
+      .hero-content{margin-left:20px;padding:28px}
+    }
+    @media (max-width:580px){
+      .grid{grid-template-columns: 1fr}
+      .hero h1{font-size:26px}
+      .hero p{font-size:14px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero" role="img" aria-label="Children receiving food"
+     style="background: url('https://pixabay.com/photos/camping-brazier-firewood-fire-4644104/') center/cover no-repeat;">
+  <div style="position:absolute; inset:0; background: rgba(34,20,14,0.45); border-radius:16px;"></div> <!-- overlay -->
+  <div class="hero-content">
+    <h1>Welcome, <%= user?.name || 'Volunteer' %></h1>
+    <p>Thank you — your time, care and deliveries put food on people's plates. Below is your monthly impact and active tasks.</p>
+  </div>
 </div>
+
+  <!-- WRAP -->
+  <div class="wrap">
+
+    <!-- IMPACT SECTION -->
+    <div class="impact">
+      <!-- left -->
+      <div class="impact-left card">
+        <h2>Your Impact This Month</h2>
+        <p>Keep it up — each delivery reduces hunger in our community. Here are key numbers based on your logged activity.</p>
+
+        <div class="stats" aria-hidden="false">
+          <div class="stat">
+            <div class="num">24</div>
+            <div class="label">Deliveries Completed</div>
+          </div>
+
+          <div class="stat">
+            <div class="num">156</div>
+            <div class="label">Meals Delivered</div>
+          </div>
+
+          <div class="stat">
+            <div class="num">5</div>
+            <div class="label">Pending Tasks</div>
+          </div>
+
+          <div class="stat">
+            <div class="num">98%</div>
+            <div class="label">On-time Rate</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" onclick="location.href='/volunteer/tasks'">View My Tasks</button>
+          <button class="btn-secondary" onclick="location.href='/volunteer/availability'">Update Availability</button>
+        </div>
+
+        <div class="grid" style="margin-top:20px;">
+          <div class="mini"><div class="k">5</div><div class="t">Active Routes</div></div>
+          <div class="mini"><div class="k">12</div><div class="t">Volunteers Nearby</div></div>
+          <div class="mini"><div class="k">42</div><div class="t">Available Donations</div></div>
+        </div>
+      </div>
+
+      <!-- right - image card -->
+      <div class="impact-right card" aria-hidden="false">
+        <img src="https://cdn.pixabay.com/photo/2019/06/15/02/13/delivery-4274609_1280.jpg" alt="Volunteer making a delivery">
+      </div>
+    </div>
+
+    <!-- CALL TO ACTION -->
+    <div class="cta">
+      <img src="https://cdn.pixabay.com/photo/2014/12/16/22/25/potatoes-570547_1280.jpg" alt="Food supplies">
+      <div class="info">
+        <h3>Help distribute today's urgent donations</h3>
+        <p>There are items nearing expiry that need immediate pickup. Claim a pickup and mark as completed after delivery.</p>
+      </div>
+      <div style="margin-left:auto">
+        <button class="btn-primary" onclick="location.href='/volunteer/claim'">Claim Pickup</button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

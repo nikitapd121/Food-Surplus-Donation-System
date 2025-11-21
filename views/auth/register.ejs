@@ -12,78 +12,79 @@
 
     <style>
         body {
-            background: #0f0f0f;
-            color: #ddd;
+            background: #0d0d0d;
+            color: #e0e0e0;
             font-family: "Poppins", sans-serif;
         }
 
         .left-img img {
-            filter: brightness(60%);
+            object-fit: cover;
+            height: 100vh;
+            width: 100%;
+            filter: brightness(65%);
         }
 
         .overlay {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(0, 0, 0, 0.35);
             text-align: center;
-            color: #fff;
-            padding: 20px;
+            padding: 25px;
         }
 
         .overlay h2 {
-            font-size: 3rem;
+            font-size: 3.2rem;
             font-weight: 800;
+            color: #fff;
         }
 
         .overlay p {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
+            margin-top: 10px;
+            color: #f0f0f0;
         }
 
         .form-wrapper {
-            max-width: 500px;
-            background: #1a1a1a;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0px 0px 25px rgba(255, 255, 255, 0.06);
-        }
-
-        label {
-            color: #c7c7c7;
+            max-width: 480px;
+            background: #181818;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
         }
 
         .form-control,
         .form-select {
-            background: #252525;
+            background: #222;
             border: 1px solid #444;
             color: #eee;
+            padding: 12px;
         }
 
         .form-control:focus,
         .form-select:focus {
-            border-color: #7c4dff;
-            background: #252525;
+            border-color: #9b59ff;
+            background: #222;
             color: #fff;
             box-shadow: none;
         }
 
         .btn-primary {
-            background: #7c4dff;
+            background: #9b59ff;
             border: none;
+            padding: 12px;
             font-weight: 600;
+            border-radius: 8px;
         }
 
         .btn-primary:hover {
-            background: #6937f5;
+            background: #8e3dff;
         }
 
         a {
-            color: #c59bff;
+            color: #b78eff;
         }
 
         a:hover {
@@ -94,58 +95,60 @@
 
 <body>
 
-<div class="row min-vh-100">
+<div class="row g-0">
 
-    <!-- IMAGE SECTION -->
-    <div class="col-md-6 d-none d-md-block position-relative p-0 left-img">
-        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=2070&q=80"
-             class="w-100 h-100 object-fit-cover">
+    <!-- LEFT HD IMAGE -->
+    <div class="col-md-6 d-none d-md-block position-relative">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=2070&q=90"
+             class="w-100 h-100">
 
         <div class="overlay">
             <div>
-                <h2 class="fw-bold mb-4">Be the Change</h2>
-                <p>Your registration helps feed those in need</p>
+                <h2>Be the Change</h2>
+                <p>Your small act of kindness can feed someone today.</p>
             </div>
         </div>
     </div>
 
     <!-- FORM SECTION -->
     <div class="col-md-6 d-flex align-items-center justify-content-center">
-        <div class="form-wrapper w-100">
+        <div class="form-wrapper">
 
             <div class="text-center mb-4">
-                <h2 class="fw-bold text-light">Join Our Mission</h2>
-                <p class="text-muted">Create an account to start helping</p>
+                <h2 class="fw-bold">Create Your Account</h2>
+                <p class="text-muted">Join the movement to reduce food waste</p>
             </div>
 
-            <form>
+            <!-- REGISTRATION FORM -->
+            <form action="/auth/register" method="POST">
 
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <label for="name" class="form-label">Full Name</label>
-                        <input type="text" class="form-control" id="name" required>
+                        <label class="form-label">Full Name</label>
+                        <input name="name" type="text" class="form-control" required>
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label for="phone" class="form-label">Phone Number</label>
-                        <input type="tel" class="form-control" id="phone" required>
+                        <label class="form-label">Phone Number</label>
+                        <input name="phone" type="tel" class="form-control" required>
                     </div>
                 </div>
 
                 <div class="mb-3">
-                    <label for="email" class="form-label">Email Address</label>
-                    <input type="email" class="form-control" id="email" required>
+                    <label class="form-label">Email Address</label>
+                    <input name="email" type="email" class="form-control" required>
                 </div>
 
                 <div class="mb-3">
-                    <label for="address" class="form-label">Address</label>
-                    <textarea class="form-control" id="address" rows="2" required></textarea>
+                    <label class="form-label">Address</label>
+                    <textarea name="address" class="form-control" rows="2" required></textarea>
                 </div>
 
                 <div class="mb-3">
-                    <label for="role" class="form-label">Join as</label>
-                    <select class="form-select" id="role" required>
+                    <label class="form-label">Register as</label>
+                    <select name="role" class="form-select" required>
                         <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
                         <option value="donor">Food Donor</option>
                         <option value="ngo">NGO / Charity</option>
                         <option value="volunteer">Volunteer</option>
@@ -153,35 +156,28 @@
                 </div>
 
                 <div class="mb-3">
-                    <label for="password" class="form-label">Create Password</label>
-                    <input type="password" class="form-control" id="password" required>
+                    <label class="form-label">Create Password</label>
+                    <input name="password" type="password" class="form-control" required>
                 </div>
 
-                <div class="mb-3">
-                    <label for="confirmPassword" class="form-label">Confirm Password</label>
-                    <input type="password" class="form-control" id="confirmPassword" required>
+                <div class="mb-4">
+                    <label class="form-label">Confirm Password</label>
+                    <input name="confirmPassword" type="password" class="form-control" required>
                 </div>
 
-                <div class="mb-3 form-check">
-                    <input type="checkbox" class="form-check-input" id="terms" required>
-                    <label class="form-check-label" for="terms">I agree to the terms and conditions</label>
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100 py-2">
+                <button type="submit" class="btn btn-primary w-100">
                     <i class="fas fa-user-plus me-2"></i>Create Account
                 </button>
 
             </form>
 
             <div class="text-center mt-4">
-                <p class="text-muted">Already have an account?
-                    <a href="/auth/login">Sign in here</a>
-                </p>
+                <p class="text-muted">Already have an account? <a href="/auth/login">Sign In</a></p>
             </div>
+
         </div>
     </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

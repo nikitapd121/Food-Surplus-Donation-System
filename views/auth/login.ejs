@@ -97,7 +97,7 @@
 
     <!-- LEFT IMAGE SECTION -->
     <div class="col-md-6 d-none d-md-block p-0 left-img">
-        <img src="https://images.unsplash.com/photo-1603048572630-284fa6d8facd?auto=format&fit=crop&w=2070&q=80"
+        <img src="https://images.unsplash.com/photo-1528715471579-d1fdfd6bde58?auto=format&fit=crop&w=2070&q=80"
              class="w-100 h-100 object-fit-cover">
 
         <div class="overlay-text">
@@ -116,15 +116,17 @@
             </div>
 
             <div class="card card-custom">
-                <form>
+                
+                <!-- LOGIN FORM -->
+                <form action="/auth/login" method="POST">
                     <div class="mb-3">
                         <label for="email" class="form-label">Email Address</label>
-                        <input type="email" class="form-control" id="email" required>
+                        <input name="email" type="email" class="form-control" id="email" required>
                     </div>
 
                     <div class="mb-3">
                         <label for="password" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="password" required>
+                        <input name="password" type="password" class="form-control" id="password" required>
                     </div>
 
                     <div class="mb-3 form-check">
@@ -136,6 +138,8 @@
                         <i class="fas fa-sign-in-alt me-2"></i>Sign In
                     </button>
                 </form>
+                <!-- END FORM -->
+
             </div>
 
             <div class="text-center mt-4">

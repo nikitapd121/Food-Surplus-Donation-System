@@ -24,12 +24,13 @@
         }
 
         .emotional-card {
-            background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-            position: relative;
-        }
+    background: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    position: relative;
+}
+
 
         .emotional-card::after {
             content: "";
@@ -79,15 +80,22 @@
         .text-muted {
             color: #b3b3b3 !important;
         }
+
+        /* Add space between header and first card */
+        .header-row {
+            margin-bottom: 50px; /* Adjust spacing */
+        }
     </style>
 </head>
 
 <body>
 
 <div class="container-fluid">
-    <div class="row mb-4">
+
+    <!-- Header -->
+    <div class="row mb-4 header-row">
         <div class="col-12">
-            <h1 class="display-4 fw-bold text-center">Admin Dashboard</h1>
+            <h1 class="display-4 fw-bold text-center"><br>Admin Dashboard</h1>
             <p class="lead text-center">Manage the entire FoodShare Connect platform</p>
         </div>
     </div>
